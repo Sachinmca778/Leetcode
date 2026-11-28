@@ -1,20 +1,18 @@
 class Solution {
     public List<List<String>> groupAnagrams(String[] strs) {
-        HashMap<String , List<String>> hm = new HashMap<>();
-        
-        for (int i =0; i< strs.length; i++) {
+        HashMap<String,List<String>> hm = new HashMap<String,List<String>>();
+
+        for(int i=0;i<strs.length;i++) {
             char[] ch = strs[i].toCharArray();
             Arrays.sort(ch);
 
-            String sortedWord = new String(ch);
-            if(!hm.containsKey(sortedWord)) {
-                hm.put(sortedWord, new ArrayList<>());
+            String key = new String(ch);
+
+            if(!hm.containsKey(key)) {
+                hm.put(key,new ArrayList<>());
             }
-
-            hm.get(sortedWord).add(strs[i]);
+            hm.get(key).add(strs[i]);
         }
-
         return new ArrayList<>(hm.values());
-        
     }
 }
