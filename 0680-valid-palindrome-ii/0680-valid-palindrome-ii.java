@@ -1,27 +1,36 @@
 class Solution {
     public boolean validPalindrome(String s) {
-        int i = 0;
-        int j = s.length()-1;
-        while (i<j) {
-            if(s.charAt(i) != s.charAt(j)) {
-                //use super power 
-                return helperValidPalindromeCheck(i+1,j,s) || helperValidPalindromeCheck(i,j-1,s);
+        int left = 0;
+        int right = s.length() - 1;
+
+        while (left < right) {
+            if (s.charAt(left) != s.charAt(right)) {
+                return helpervalidPalindrome(left+1 , right , s) || helpervalidPalindrome(left , right-1 , s);
             } else {
-                i++;
-                j--;
+
+                left++;
+                right--;
             }
         }
+
         return true;
     }
 
-    public boolean helperValidPalindromeCheck(int i,int j, String s) {
-        while (i<j) {
-            if (s.charAt(i) != s.charAt(j)) {
-                return false;
+     public boolean helpervalidPalindrome(int left , int right , String s) {
+
+        while (left < right) {
+
+            if (s.charAt(left) != s.charAt(right)) {
+                  return false;  
             }
-            i++;
-            j--;
+
+            left++;
+            right--;
         }
+
         return true;
     }
+
+
+    
 }
