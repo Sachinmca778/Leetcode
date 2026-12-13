@@ -1,23 +1,39 @@
+
 class Solution {
     public int beautySum(String s) {
-        int beauty =0;
-        for(int i=0;i<s.length();i++) {
+
+        int ans = 0;
+
+        // Step 1: Starting index fix karo
+        for (int i = 0; i < s.length(); i++) {
+
+            // Step 2: Frequency array banao
             int[] freq = new int[26];
-            for(int j=i;j<s.length();j++) {
-                int max =0;
-                int min = Integer.MAX_VALUE;
+
+            // Step 3: Substring ko expand karo
+            for (int j = i; j < s.length(); j++) {
+
+                // Current character ki frequency increase
                 freq[s.charAt(j) - 'a']++;
-                for(int k=0;k<26;k++) {
-                    if(freq[k] >0) {
-                        min = Math.min(min, freq[k]);
+
+                int max = 0;
+                int min = Integer.MAX_VALUE;
+
+                // Step 4: Frequency calculate karo
+                for (int k = 0; k < 26; k++) {
+
+                    if (freq[k] > 0) {
+
                         max = Math.max(max, freq[k]);
+
+                        min = Math.min(min, freq[k]);
                     }
                 }
-                beauty +=max -min;
+
+                ans += max - min;
             }
         }
 
-        return beauty;
-        
+        return ans;
     }
 }
